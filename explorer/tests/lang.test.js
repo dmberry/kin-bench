@@ -46,6 +46,9 @@ assert.strictEqual(t('wife of a second cousin of one of your great-grandparents'
 assert.strictEqual(t('your wife’s great-grandfather'), 'din kones oldefar');
 assert.strictEqual(t('c. 1800–c. 1880'), 'ca. 1800–ca. 1880');
 assert.strictEqual(t('3 of 16'), '3 av 16');
+assert.strictEqual(t('born 1790; died 1868'), 'født 1790; død 1868');
+assert.strictEqual(t('York: worked 1657, 1660'), 'York: arbeidet 1657, 1660');
+assert.strictEqual(t('Property'), 'Eiendom');
 assert.strictEqual(t('in English, as written'), 'på engelsk, som skrevet');
 assert.strictEqual(t('4× great-grandparents'), '3× tippoldeforeldre');
 assert.strictEqual(t('; 3 far from the rest, not on the map; 2 with no place recorded'), '; 3 langt fra resten, ikke på kartet; 2 uten nedtegnet sted');

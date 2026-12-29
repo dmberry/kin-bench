@@ -4,6 +4,10 @@ The version is in `VERSION`. It goes up by 0.0.1 each time the framework gains s
 mended, with `python3 tools/release.py "what changed"`, which also stamps the page's files and tags the
 commit. A family repository says which version it runs with `cat kin/VERSION`.
 
+## 0.1.4
+
+- Norwegian: stories and notes are left wholly as written, map lists and more fact names are in Norwegian.
+
 ## 0.1.3
 
 - Mixed-language records: a section can be in a language of its own, and text shown as written names its language. The link card takes card_title and card_description from kin.yaml and no longer adds an English word to a title on a page that opens in another language.
