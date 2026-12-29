@@ -1,0 +1,78 @@
+# Kin bench
+
+A framework for a family tree kept as plain files: tools that build and check the records, an explorer
+that reads them in the browser, and a way to share the tree on the web behind a passphrase.
+
+This repository holds code only. A family's records live in a repository of their own, which is private,
+and use this one as a folder inside it.
+
+## A family repository
+
+```
+my-family/              private
+  family/               the records: a kintrace project (people/, sources/, media/, kintrace.yaml)
+  kin/                  this framework, as a git submodule
+  kin.yaml              settings: the family's title, where its shared page is, the Keychain name
+  card.png              optional: the picture a link to the shared page shows (1200 by 630)
+  share                 runs kin/share
+  PHOTOS_TO_BE_IMPORTED/
+  _local/               made by the export: the explorer with the family's data. Never committed
+```
+
+To start one:
+
+```
+mkdir my-family && cd my-family && git init
+git submodule add https://github.com/dmberry/kin-bench kin
+cp kin/template/kin.yaml kin/template/share . && cp kin/template/gitignore .gitignore
+cp -R kin/template/PHOTOS_TO_BE_IMPORTED kin/template/family .
+```
+
+then make `family/` a kintrace project (it needs `family/kintrace.yaml`, with `project:`, `root:` and
+`explorer_start:`) and edit `kin.yaml`. Keep the repository private: `share` refuses to push one that
+GitHub reports as public.
+
+## Looking at the tree
+
+```
+python3 kin/explorer/tools/export_data.py     # reads family/, writes _local/
+open _local/index.html
+```
+
+Run the export again after a research run, an import or a new photo.
+
+## Adding to the records
+
+```
+python3 kin/tools/import_photos.py                      # take in PHOTOS_TO_BE_IMPORTED
+python3 kin/tools/add_photo.py <image> <person id>      # one portrait, with --top to move the crop
+python3 kin/tools/import_gedcom.py <file.ged>           # import or merge a GEDCOM file
+python3 kin/tools/gazetteer.py                          # map positions for the towns in family/towns.txt
+```
+
+The tools find `family/` from the folder they are run in.
+
+## Sharing on the web
+
+`./share` takes in waiting photos, exports, locks the data with the passphrase, and pushes the family
+repository and the site. The site is a second repository, public, that holds the explorer and encrypted
+files only: `family.enc`, and each document scan, photograph and recording as its own locked file. The
+passphrase is read from the macOS Keychain under the name in `kin.yaml`, and asked for otherwise.
+
+Anyone with the address can download the locked files, so the passphrase is the protection: four or more
+unrelated words.
+
+## What is general and what is not yet
+
+The explorer's wording, its reading of occupations into social classes, and its maps were written for
+families in England and Wales. A family elsewhere needs its own `family/towns.txt`, and the maps keep to
+Britain and Ireland for now. `family/jobs.json` holds a family's own job wording where the general rules
+misplace it.
+
+## Tests
+
+```
+node explorer/tests/engine.test.js
+```
+
+The tests use an invented family.

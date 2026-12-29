@@ -1,0 +1,3 @@
+#!/bin/bash
+# Bring this family repository and its shared page up to date. See kin/share.
+exec "$(dirname "$0")/kin/share" "$@"

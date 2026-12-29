@@ -1,0 +1,5 @@
+# Family data made on this computer: never committed.
+_local/
+_tmp/
+.DS_Store
+__pycache__/

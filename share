@@ -1,0 +1,47 @@
+#!/bin/bash
+# share : bring a family repository up to date in one go. Run it from the top of the family repository.
+#   1. take in any pictures waiting in PHOTOS_TO_BE_IMPORTED
+#   2. export the records for the explorer (into _local/, which is never committed)
+#   3. lock them with the passphrase and write the shared site
+#   4. commit and push the family repository (private) and the site (public, locked)
+#
+# kin.yaml, beside family/, says where the site is:
+#     title: The Stone family
+#     site: ../stone-site                 # the folder of the site's repository
+#     url: https://example.github.io/stone/
+#     keychain: stone-share               # the name the passphrase is stored under
+# The passphrase is read from the macOS Keychain if it is stored there:
+#     security add-generic-password -a "$USER" -s <keychain name> -w
+# and asked for otherwise. Anything after ./share is passed to publish.js (for example --hide-living).
+set -euo pipefail
+KIN="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+[ -f family/kintrace.yaml ] || { echo "Run this from the top of a family repository (the folder that holds family/)."; exit 1; }
+setting() { [ -f kin.yaml ] && sed -n "s/^$1:[[:space:]]*//p" kin.yaml | sed 's/[[:space:]]#.*$//; s/^["'"'"']//; s/["'"'"'][[:space:]]*$//' | head -1; }
+SITE="$(setting site)"; URL="$(setting url)"; KEY="$(setting keychain)"
+[ -n "$SITE" ] || { echo "kin.yaml needs a line such as: site: ../my-family-site"; exit 1; }
+
+# The family repository must be private before anything is pushed from it.
+if command -v gh >/dev/null && git remote get-url origin >/dev/null 2>&1; then
+  vis=$(gh repo view --json visibility -q .visibility 2>/dev/null || true)
+  [ -z "$vis" ] || [ "$vis" = "PRIVATE" ] || { echo "This repository is $vis on GitHub. It holds the family's records and must be private. Nothing was pushed."; exit 1; }
+fi
+
+git pull -q --ff-only || echo "Could not fast-forward this repository; carrying on with what is here."
+python3 "$KIN/tools/import_photos.py"
+python3 "$KIN/explorer/tools/export_data.py"
+
+if [ -n "$KEY" ] && pass=$(security find-generic-password -a "$USER" -s "$KEY" -w 2>/dev/null); then
+  KIN_PASSPHRASE="$pass" node "$KIN/explorer/tools/publish.js" --site "$SITE" "$@"
+else
+  node "$KIN/explorer/tools/publish.js" --site "$SITE" "$@"
+fi
+unset pass
+
+git add -A
+git commit -q -m "Records update $(date +%F)" >/dev/null || echo "This repository: nothing new to commit."
+git push -q && echo "Private repository pushed."
+
+cd "$SITE"
+git add -A
+git commit -q -m "Update $(date +%F)" >/dev/null || echo "Site: nothing new to commit."
+git push -q && echo "Shared page pushed.${URL:+ It updates in about a minute: $URL}"
