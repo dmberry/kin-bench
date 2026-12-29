@@ -108,6 +108,37 @@ def facts(table: str) -> list[list]:
     return rows
 
 
+def pairs(table: str) -> dict[str, str]:
+    """A two-column table, `| Original | Translation |`: the wording in the records and the same in another language."""
+    out = {}
+    for ln in table.splitlines():
+        if not ln.startswith("|"):
+            continue
+        cells = [c.strip() for c in ln.strip().strip("|").split("|")]
+        if len(cells) >= 2 and cells[0] and cells[1] and not set(cells[0]) <= set("-: ") and cells[0].lower() != "original":
+            out[cells[0]] = cells[1]
+    return out
+
+
+def translations(s: dict[str, str], m: dict) -> dict:
+    """What a record carries in other languages: sections named "Story (en)", a table "Translations (en)",
+    and header lines such as title_en."""
+    out: dict = {}
+    for name, text in s.items():
+        k = re.fullmatch(r"(story|findings|open questions|translations) \(([a-z]{2,3})\)", name)
+        if k and text:
+            to = out.setdefault(k.group(2), {})
+            if k.group(1) == "translations":
+                to["map"] = pairs(text)
+            else:
+                to[{"open questions": "open"}.get(k.group(1), k.group(1))] = text
+    for key, value in m.items():
+        k = re.fullmatch(r"(title|caption)_([a-z]{2,3})", str(key))
+        if k and value:
+            out.setdefault(k.group(2), {})[k.group(1)] = value
+    return out
+
+
 def leads(path: Path) -> list[dict]:
     """leads.yaml as kintrace writes it: a list of flat maps."""
     out, cur = [], None
@@ -186,7 +217,7 @@ def main() -> int:
             "fc": [str(x) for x in as_list(m.get("father_candidates"))], "mc": [str(x) for x in as_list(m.get("mother_candidates"))],
             "src": [str(x) for x in as_list(m.get("sources"))], "photo": photo(m.get("photo"), str(m.get("id") or f.stem)), "notable": m.get("notable"),
             "facts": facts(s.get("facts", "")), "story": s.get("story", ""),
-            "findings": s.get("findings", ""), "open": s.get("open questions", ""),
+            "findings": s.get("findings", ""), "open": s.get("open questions", ""), "tr": translations(s, m),
         }
         people[pid] = {k: v for k, v in people[pid].items() if v not in (None, "", [])}
 
@@ -248,7 +279,7 @@ def main() -> int:
         sid = str(m.get("id") or f.stem)
         sources[sid] = {k: v for k, v in {
             "title": m.get("title") or sid, "type": m.get("type"), "date": m.get("date"), "repository": m.get("repository"),
-            "reference": m.get("reference"), "url": m.get("url"), "reliability": m.get("reliability"),
+            "reference": m.get("reference"), "url": m.get("url"), "reliability": m.get("reliability"), "tr": translations({}, m),
             "tree": bool(str(m.get("reference") or "").lower().endswith(".ged")),
             "files": as_list(m.get("files")), "img": doc(m.get("image"), sid), "thumb": thumb(m.get("image"), sid), "audio": sound(m.get("audio"), sid), "who": (as_list(m.get("people")) or [None])[0] if m.get("audio") else None, "lines": timed(m.get("lines")), "dur": int(m["duration"]) if str(m.get("duration") or "").isdigit() else None, "n": len(as_list(m.get("people"))), "body": body.strip()[:1500],
         }.items() if v not in (None, "", [], False)}
@@ -281,6 +312,9 @@ def main() -> int:
                          if (proj / "surnames.json").exists() else {}),
             "places": (json.loads((proj / "places.json").read_text(encoding="utf-8")).get("places", [])
                        if (proj / "places.json").exists() else []),
+            "records": (settings().get("records") or "en") if len(sys.argv) < 2 else "en",
+            "words": {f.stem: json.loads(f.read_text(encoding="utf-8")).get("words", {}) for f in sorted((proj / "translations").glob("*.json"))}
+                     if (proj / "translations").is_dir() else {},
             "jobs": (json.loads((proj / "jobs.json").read_text(encoding="utf-8")).get("classes", {})
                      if (proj / "jobs.json").exists() else {}),
             "towns": ([[t["name"], t["lat"], t["lon"], "|".join(t["match"])] for t in json.loads((proj / "gazetteer.json").read_text(encoding="utf-8"))["towns"]]

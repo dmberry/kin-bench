@@ -95,7 +95,26 @@ with a name or a number in it or text the pack works out, such as relationships.
 (Norwegian, bokmål) is the model for another. Wording the pack does not have stays in English.
 
 Only the explorer's own wording is put into the language. What is written in a family's records (stories,
-notes, the wording of facts) is shown as it was written.
+notes, the wording of facts) is shown as it was written, unless the records carry a translation.
+
+### Records in one language, with translations
+
+`records:` in `kin.yaml` says which language a family's records are written in (`records: no`; English if
+the line is absent). The records keep that language. A record may also carry the same text in another, and
+a visitor reading in that language sees it:
+
+- In a person's file, `## Story (en)`, `## Findings (en)` and `## Open questions (en)`, beside the sections
+  as written. The headings `## Facts`, `## Story` and the rest stay in English, as do the names of facts
+  and the grades: they are the format's own words, and the page shows them in the visitor's language.
+- In a person's file, `## Translations (en)`: a table `| Original | English |`. The first cell is the exact
+  text of a fact's value, of its "Where found / why" cell, or of `occupation:`, `notable:` or `religion:` in
+  the header.
+- In a source's header, `title_en:`.
+- For words that recur across the family, `family/translations/en.json`: `{"words": {"gårdbruker": "farmer"}}`.
+  A person's own table comes first.
+
+Where there is no translation the text is shown as written, and a story or notes section says so beside its
+heading. Dates are shown as the records give them.
 
 ## Versions
 

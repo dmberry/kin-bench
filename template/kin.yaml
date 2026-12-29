@@ -4,3 +4,4 @@ site: ../stone-site                     # the folder of the site's own repositor
 url: https://example.github.io/stone/   # where the shared page is served
 keychain: stone-share                   # the macOS Keychain name the passphrase is stored under
 languages: en                           # the languages the page offers, the first being the one it opens in: en, no
+records: en                             # the language the records are written in
