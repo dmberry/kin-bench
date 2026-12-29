@@ -916,13 +916,14 @@
   function mapRange() { var lo = 0, hi = 0; genMap().forEach(function (g) { lo = Math.min(lo, g); hi = Math.max(hi, g); }); return [lo, hi]; }
   // The maps keep to the parts of the world the family lived in: one place far off would shrink the rest to a dot.
   // Towns within about 300 km of one another make a district, by way of the towns between them. A district is
-  // kept if it is the largest or holds a twentieth of the births and deaths. Places outside are given in words.
+  // kept if it is the largest or holds a twentieth of the places in the records. Places outside are given in words.
   var HOME = null;
   function homeTowns() {
     if (HOME) return HOME;
     var at = {}, total = 0;
     K.ids.forEach(function (id) {
-      [P[id].bp, P[id].dp].forEach(function (s) { var t = K.locate(s); if (t) { (at[t.name] = at[t.name] || { t: t, n: 0 }).n++; total++; } });
+      [P[id].bp, P[id].dp].concat((P[id].facts || []).filter(function (f) { return SPOT[f[0]] && f[2] !== 'H'; }).map(function (f) { return f[1]; }))
+        .forEach(function (s) { var t = K.locate(s); if (t) { (at[t.name] = at[t.name] || { t: t, n: 0 }).n++; total++; } });
     });
     var pts = Object.keys(at).map(function (k) { return at[k]; }), group = pts.map(function (x, i) { return i; });
     function top(i) { while (group[i] !== i) i = group[i] = group[group[i]]; return i; }
@@ -931,6 +932,7 @@
     var size = {}, most = 0;
     pts.forEach(function (x, i) { var g = top(i); size[g] = (size[g] || 0) + x.n; most = Math.max(most, size[g]); });
     HOME = {};
+    if (!pts.length) K.towns.forEach(function (t) { HOME[t.name] = 1; });      // nobody placed yet: every town the family lists
     pts.forEach(function (x, i) { var n = size[top(i)]; if (n === most || n * 20 >= total) HOME[x.t.name] = 1; });
     return HOME;
   }
@@ -992,7 +994,7 @@
       if (e.target.id === 'g0') { st.g0 = Math.min(v, st.g1); e.target.value = st.g0; } else { st.g1 = Math.max(v, st.g0); e.target.value = st.g1; }
       show();
     });
-    document.getElementById('map-fit').addEventListener('click', function () { m.fit(); });
+    document.getElementById('map-fit').addEventListener('click', function () { m.fit(data.list.length ? null : K.towns); });
     panel.addEventListener('click', function (e) {
       if (e.target.closest('#km-x')) { panel.hidden = true; return; }
       var a = /[#&]tab=person&p=([^&]+)/.exec((e.target.closest('a[href]') || { getAttribute: function () { return ''; } }).getAttribute('href') || '');
@@ -1005,7 +1007,8 @@
       var mid = function (k) { var v = data.list.map(function (p) { return p[k]; }).sort(function (a, b) { return a - b; }); return v[v.length >> 1]; };
       var la = mid('lat'), lo = mid('lon');
       var home = data.list.filter(function (p) { return Math.abs(p.lat - la) < 0.6 && Math.abs(p.lon - lo) < 0.85; });
-      m.fit(home.length * 2 >= data.list.length ? home : data.list);
+      // with nobody placed, the map opens on the towns the family lists, and on the whole world if it lists none
+      m.fit(!data.list.length ? K.towns : home.length * 2 >= data.list.length ? home : data.list);
     }
   }
   // One person's places, in the order they come in the life: the towns their facts name, best evidence first, each marked once.

@@ -388,7 +388,7 @@
     K.ancestors = ancestors; K.ahnentafel = ahnentafel; K.descendants = descendants; K.line = line; K.side = side;
     K.completeness = completeness; K.relationship = relationship; K.path = path;
     K.standing = standing; K.isTree = isTree; K.checks = checks; K.households = households;
-    K.places = places; K.surnames = surnames; K.placeOf = placeOf; K.locate = locate; K.generations = generations; K.socialClass = socialClass; K.jobClass = jobClass;
+    K.places = places; K.surnames = surnames; K.placeOf = placeOf; K.locate = locate; K.towns = TOWNS.map(function (t) { return { name: t.name, lat: t.lat, lon: t.lon }; }); K.generations = generations; K.socialClass = socialClass; K.jobClass = jobClass;
     return K;
   }
 
