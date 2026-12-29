@@ -4,6 +4,10 @@ The version is in `VERSION`. It goes up by 0.0.1 each time the framework gains s
 mended, with `python3 tools/release.py "what changed"`, which also stamps the page's files and tags the
 commit. A family repository says which version it runs with `cat kin/VERSION`.
 
+## 0.1.13
+
+- The Photographs tab is now Pictures (Bilder), as it holds pictures of places, documents and newspapers as well as photographs.
+
 ## 0.1.12
 
 - The key under the tree stays in view when the chart is scrolled sideways.
