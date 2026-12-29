@@ -84,6 +84,19 @@ they are a rough guide. `family/jobs.json` puts a family's own wording in the cl
 A surname written as "Unknown", "Ukjent" or "?" is treated as no surname. `family/jobs.json` holds a family's own job wording where the general rules
 misplace it.
 
+## Languages
+
+The explorer is written in English and can be shown in other languages. `languages:` in `kin.yaml` lists the
+ones a family's page offers, for example `languages: no, en`. The first is the one the page opens in. With
+two or more, a switch appears in the top bar, and each visitor's choice is kept in their own browser.
+
+A language is one file, `explorer/lang/<code>.js`: the page's wording in that language, and rules for text
+with a name or a number in it or text the pack works out, such as relationships. `explorer/lang/no.js`
+(Norwegian, bokmål) is the model for another. Wording the pack does not have stays in English.
+
+Only the explorer's own wording is put into the language. What is written in a family's records (stories,
+notes, the wording of facts) is shown as it was written.
+
 ## Versions
 
 `VERSION` holds the framework's version and `CHANGELOG.md` what each one brought. A family repository runs
@@ -95,6 +108,7 @@ the version its `kin/` folder is at (`cat kin/VERSION`) and takes the latest wit
 
 ```
 node explorer/tests/engine.test.js
+node explorer/tests/lang.test.js
 ```
 
 The tests use an invented family.

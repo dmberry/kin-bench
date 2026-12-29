@@ -41,6 +41,14 @@ function settings() {
   }
   return out;
 }
+// The tags that tell the page which languages a family offers: `languages: en, no` in kin.yaml.
+function languages(listed) {
+  let codes = String(listed || 'en').trim().toLowerCase().split(/[,\s]+/).filter((c) => /^[a-z]{2,3}(-[a-z0-9]+)?$/.test(c));
+  codes = codes.filter((c, i) => codes.indexOf(c) === i && (c === 'en' || fs.existsSync(path.join(CODE, 'lang', c + '.js'))));
+  if (!codes.length) codes = ['en'];
+  const vf = path.join(CODE, '..', 'VERSION'), version = fs.existsSync(vf) ? fs.readFileSync(vf, 'utf8').trim() : '0';
+  return '<script>window.KIN_LANGS = ' + JSON.stringify(codes) + ';</script>' + codes.filter((c) => c !== 'en').map((c) => '\n<script src="lang/' + c + '.js?v=' + version + '"></script>').join('');
+}
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 // The card a link to the shared page shows in WhatsApp, Messages and the like, from kin.yaml: `title`, `url`
 // and, beside kin.yaml, card.png (1200 by 630). It says nothing about anyone in the tree.
@@ -188,10 +196,10 @@ function pictures(items, pass, dir, folder) {
   pass = pass.trim().normalize('NFKC');
   if (SITE) {
     fs.mkdirSync(SITE, { recursive: true });
-    for (const name of ['css', 'js', '.nojekyll', 'robots.txt']) fs.cpSync(path.join(CODE, name), path.join(SITE, name), { recursive: true });
+    for (const name of ['css', 'js', 'lang', '.nojekyll', 'robots.txt']) fs.cpSync(path.join(CODE, name), path.join(SITE, name), { recursive: true });
     const card = path.join(REPO, 'card.png'), hasCard = fs.existsSync(card);
     if (hasCard) fs.copyFileSync(card, path.join(SITE, 'card.png'));
-    fs.writeFileSync(path.join(SITE, 'index.html'), fs.readFileSync(path.join(CODE, 'index.html'), 'utf8').replace('<!-- kin:card -->', linkCard(settings(), hasCard)));
+    fs.writeFileSync(path.join(SITE, 'index.html'), fs.readFileSync(path.join(CODE, 'index.html'), 'utf8').replace('<!-- kin:card -->', linkCard(settings(), hasCard)).replace('<!-- kin:langs -->', languages(settings().languages)));
   }
   const pics = pictures(data.groups || [], pass, SITE || ROOT, 'photos');
   const scans = pictures(Object.values(data.sources || {}), pass, SITE || ROOT, 'docs');

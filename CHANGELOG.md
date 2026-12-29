@@ -4,6 +4,10 @@ The version is in `VERSION`. It goes up by 0.0.1 each time the framework gains s
 mended, with `python3 tools/release.py "what changed"`, which also stamps the page's files and tags the
 commit. A family repository says which version it runs with `cat kin/VERSION`.
 
+## 0.1.1
+
+- Languages: the explorer can be shown in other languages, with a switch in the top bar for the ones a family lists in kin.yaml. Norwegian (bokmål) is the first.
+
 ## 0.1.0
 
 The first numbered version: the framework as it stood when it was split from one family's records.

@@ -40,8 +40,9 @@ def main() -> int:
     if new is None:
         a, b, c = (int(x) for x in now.split("."))
         new = f"{a}.{b}.{c + 1}"
-    if subprocess.run(["node", "explorer/tests/engine.test.js"], cwd=ROOT, capture_output=True).returncode:
-        raise SystemExit("The tests fail. Nothing was changed.")
+    for test in sorted((ROOT / "explorer" / "tests").glob("*.test.js")):
+        if subprocess.run(["node", str(test)], cwd=ROOT, capture_output=True).returncode:
+            raise SystemExit(f"{test.name} fails. Nothing was changed.")
     VERSION.write_text(new + "\n", encoding="utf-8")
     PAGE.write_text(re.sub(r"\?v=[0-9.]+", "?v=" + new, PAGE.read_text(encoding="utf-8")), encoding="utf-8")
     log = LOG.read_text(encoding="utf-8")

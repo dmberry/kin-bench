@@ -3,3 +3,4 @@ title: The Stone family                 # shown on the card a link to the shared
 site: ../stone-site                     # the folder of the site's own repository (public, holds only locked files)
 url: https://example.github.io/stone/   # where the shared page is served
 keychain: stone-share                   # the macOS Keychain name the passphrase is stored under
+languages: en                           # the languages the page offers, the first being the one it opens in: en, no

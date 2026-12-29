@@ -21,9 +21,18 @@ from pathlib import Path
 
 CODE = Path(__file__).resolve().parent.parent          # the explorer's own files
 sys.path.insert(0, str(CODE.parent / "tools"))
-from kinpath import family, local  # noqa: E402
+from kinpath import family, local, settings  # noqa: E402
 
-PAGE = ["index.html", "css", "js", ".nojekyll", "robots.txt"]
+PAGE = ["index.html", "css", "js", "lang", ".nojekyll", "robots.txt"]
+
+
+def languages(listed: str | None) -> str:
+    """The tags that tell the page which languages a family offers: `languages: en, no` in kin.yaml."""
+    codes = [c for c in re.split(r"[,\s]+", (listed or "en").strip().lower()) if re.fullmatch(r"[a-z]{2,3}(-[a-z0-9]+)?", c)]
+    codes = [c for i, c in enumerate(codes) if codes.index(c) == i and (c == "en" or (CODE / "lang" / f"{c}.js").exists())] or ["en"]
+    version = (CODE.parent / "VERSION").read_text(encoding="utf-8").strip() if (CODE.parent / "VERSION").exists() else "0"
+    return "<script>window.KIN_LANGS = " + json.dumps(codes) + ";</script>" + "".join(
+        f'\n<script src="lang/{c}.js?v={version}"></script>' for c in codes if c != "en")
 
 
 def unquote(v: str):
@@ -129,8 +138,10 @@ def main() -> int:
         if src.is_dir():
             shutil.rmtree(dst, ignore_errors=True)
             shutil.copytree(src, dst)
-        else:
+        elif src.exists():
             shutil.copyfile(src, dst)
+    page = HERE / "index.html"
+    page.write_text(page.read_text(encoding="utf-8").replace("<!-- kin:langs -->", languages(settings().get("languages") if len(sys.argv) < 2 else None)), encoding="utf-8")
     if not (proj / "kintrace.yaml").exists():
         raise SystemExit(f"No kintrace.yaml in {proj}")
     cfg, _ = read_md(proj / "kintrace.yaml") if False else ({}, "")
