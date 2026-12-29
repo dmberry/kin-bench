@@ -940,11 +940,16 @@
   function mapPoints() {
     var at = {}, none = 0, vague = 0, away = 0, ids = mapPeople();
     ids.forEach(function (id) {
-      var s = P[id][st.mk], t = K.locate(s);
-      if (!t) return s ? vague++ : none++;
-      if (!inBritain(t)) return away++;
-      (at[t.name] = at[t.name] || { lat: t.lat, lon: t.lon, n: 0, name: t.name, ids: [] }).ids.push(id);
-      at[t.name].n++;
+      // Born and Died: the one place in the person's header. Lived: every town their residences and census entries name.
+      var texts = st.mk === 'lv' ? (P[id].facts || []).filter(function (f) { return /^(Residence|Census)$/.test(f[0]) && f[2] !== 'H'; }).map(function (f) { return f[1]; }) : [P[id][st.mk]].filter(Boolean);
+      var found = [], far = 0;
+      texts.forEach(function (s) { var t = K.locate(s); if (t && found.indexOf(t) < 0) found.push(t); });
+      found = found.filter(function (t) { return inBritain(t) || !++far; });
+      if (!found.length) return far ? away++ : texts.length ? vague++ : none++;
+      found.forEach(function (t) {
+        (at[t.name] = at[t.name] || { lat: t.lat, lon: t.lon, n: 0, name: t.name, ids: [] }).ids.push(id);
+        at[t.name].n++;
+      });
     });
     var list = Object.keys(at).map(function (k) { at[k].label = k + ': ' + at[k].n; return at[k]; });
     return { list: list, none: none, vague: vague, away: away, ids: ids };
@@ -961,7 +966,7 @@
     if (st.g0 == null) { st.g0 = r[0]; st.g1 = r[1]; }
     st.g0 = Math.max(r[0], st.g0); st.g1 = Math.min(r[1], st.g1);
     tb.title = '<h2>Map</h2>';
-    tb.items = '<span class="seg" role="group" aria-label="Place shown">' + [['bp', 'Born'], ['dp', 'Died']].map(function (o) { return '<button data-mk="' + o[0] + '"' + (st.mk === o[0] ? ' class="on"' : '') + '>' + o[1] + '</button>'; }).join('') + '</span>';
+    tb.items = '<span class="seg" role="group" aria-label="Place shown">' + [['bp', 'Born'], ['lv', 'Lived'], ['dp', 'Died']].map(function (o) { return '<button data-mk="' + o[0] + '"' + (st.mk === o[0] ? ' class="on"' : '') + '>' + o[1] + '</button>'; }).join('') + '</span>';
     function slide(id, v, label) { return '<input type="range" id="' + id + '" min="' + r[0] + '" max="' + r[1] + '" step="1" value="' + v + '" aria-label="' + label + '">'; }
     return '<div class="map-tools"><span class="dim">younger</span><span class="gens">' + '<i class="gens-on"></i>' + slide('g0', st.g0, 'Youngest generation shown') + slide('g1', st.g1, 'Oldest generation shown') + '</span><span class="dim">older</span>' +
       '<span class="map-words" id="map-words"></span><label><input type="checkbox" id="direct"' + (st.direct ? ' checked' : '') + '> Direct ancestors only</label><button class="btn" id="map-fit">Show all</button></div>' +
