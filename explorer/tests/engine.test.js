@@ -110,6 +110,17 @@ assert.strictEqual(K.jobClass('Smith and Co, scrap merchants'), 'Skilled working
 var J = KinEngine({ root: 'a', sources: {}, people: { a: { name: 'A' } }, jobs: { 'Semi-skilled working class': ['took up old rails'] } });
 assert.strictEqual(J.jobClass('Smith and Co, scrap merchants; took up old rails'), 'Semi-skilled working class');
 assert.strictEqual(K.jobClass('Jobbing labourer'), 'Unskilled working class');
+assert.strictEqual(K.jobClass('Kjøpmann'), 'Lower middle class');
+assert.strictEqual(K.jobClass('Lensmann (sheriff)'), 'Lower middle class');
+assert.strictEqual(K.jobClass('gårdbruker'), 'Lower middle class');
+assert.strictEqual(K.jobClass('Husmann med jord'), 'Farm labouring class');
+assert.strictEqual(K.jobClass('Fisker'), 'Semi-skilled working class');
+assert.strictEqual(K.jobClass('Sogneprest'), 'Professional');
+assert.strictEqual(K.jobClass('Smed'), 'Skilled working class');
+assert.strictEqual(K.jobClass('Gårdsarbeider'), 'Farm labouring class');
+var U = KinEngine({ root: 'a', sources: {}, people: { a: { name: 'Tore', surname: 'Unknown', b: '1600', f: 'x' }, b: { name: 'Tore', surname: 'Ukjent', b: '1601', f: 'x' }, x: { name: 'Bjørn Dal', surname: 'Dal' } } });
+assert.strictEqual(U.people.a.surname, '');
+assert.strictEqual(U.checks().filter(function (c) { return c.kind === 'Possible duplicate'; })[0].text, 'the same name, born 1600 and 1601');
 assert.strictEqual(K.jobClass('Flour and corn dealer'), 'Lower middle class');
 var C = KinEngine({ root: 'h', sources: {}, people: { h: { name: 'H X', sex: 'M', sp: ['w'], occ: 'brass caster' }, w: { name: 'W', sex: 'F', sp: ['h'] }, c: { name: 'C X', sex: 'M', f: 'h' }, l: { name: 'L X', sex: 'M', f: 'h', living: true } } });
 assert.strictEqual(C.socialClass('h').why, 'own');

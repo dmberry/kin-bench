@@ -25,6 +25,8 @@
   function KinEngine(data) {
     var P = data.people, S = data.sources || {};
     var ids = Object.keys(P);
+    // A surname written as "Unknown" or "?" is no surname: the person is listed by the name they have.
+    ids.forEach(function (id) { if (/^(unknown|ukjent|okänd|n\.?n\.?|\?+|-+)$/i.test(String(P[id].surname || '').trim())) P[id].surname = ''; });
     var kids = {}, K = {};
     ids.forEach(function (id) {
       ['f', 'm'].forEach(function (r) {
@@ -255,14 +257,14 @@
       });
       // possible duplicates: same name and a birth year within one, sharing a parent or a birthplace
       var byName = {};
-      ids.forEach(function (id) { var k = (P[id].name || '').toLowerCase().replace(/[^a-z ]/g, '').trim(); if (k) (byName[k] = byName[k] || []).push(id); });
+      ids.forEach(function (id) { var k = (P[id].name || '').toLowerCase().replace(/[^\p{L} ]/gu, '').trim(); if (k) (byName[k] = byName[k] || []).push(id); });
       Object.keys(byName).forEach(function (k) {
         var g = byName[k];
         for (var i = 0; i < g.length; i++) for (var j = i + 1; j < g.length; j++) {
           var a = g[i], b = g[j], ya = year(a), yb = year(b);
           if (!ya || !yb || Math.abs(ya - yb) > 1) continue;
           var shared = (P[a].f && P[a].f === P[b].f) || (P[a].m && P[a].m === P[b].m) || (P[a].bp && P[a].bp === P[b].bp);
-          if (shared) add('Possible duplicate', 'warn', a, P[a].name + ', born ' + ya + ' and ' + yb, [b]);
+          if (shared) add('Possible duplicate', 'warn', a, 'the same name, born ' + ya + (ya === yb ? '' : ' and ' + yb), [b]);
         }
       });
       return out;
@@ -346,11 +348,11 @@
     // jobs decide it, the commonest group among them, the higher if two are level. Without a job of her own a wife is put with
     // her husband, and otherwise a person with their father, then their mother. Nothing is said of the living.
     var CLASSES = [
-      ['Professional', /professor|doctor|surgeon|solicitor|clergy|vicar|rector|vicar of|fellow|curate|ordained|architect|barrister|teacher|schoolmaster|programmer|accountant/],
-      ['Lower middle class', /\bdealer|shopkeeper|lecturer|master (?:boot|builder|baker)|merchant\b|grocer\b|publican|victualler|clerk|manager|maltster|malster|farmer|yeoman|own account|inspector/],
-      ['Farm labouring class', /agricultural lab|farm lab|ag\.? lab|plough/],
-      ['Unskilled working class', /labourer|navvy|coal heaver|dirt washer|charwoman|charring|sweeper|hawker/],
-      ['Semi-skilled working class', /warehouse|stoker|waggoner|wagoner|(?<!engine )driver|delivering|delivery|remov|riveter's assistant|rivet heater|drayman|servant|laundry|laundress|packer|porter|press worker|wrapper|café|fettler|motorman|carter|machine tool|solderer|council worker|boot binder|capstan|driller|button|cycle trade|cycle worker/],
+      ['Professional', /professor|doctor|surgeon|solicitor|clergy|vicar|rector|vicar of|fellow|curate|ordained|architect|barrister|teacher|schoolmaster|programmer|accountant|\bprest|sogneprest|kapellan|\blege\b|lærer|sorenskriver|\bfogd|advokat|ingeniør|präst|läkare|lärare/],
+      ['Lower middle class', /\bdealer|shopkeeper|lecturer|master (?:boot|builder|baker)|merchant\b|grocer\b|publican|victualler|clerk|manager|maltster|malster|farmer|yeoman|own account|inspector|kjøpmann|kjopmann|handelsmann|landhandler|lensmann|gårdbruker|gardbruker|gaardbruker|gårdmann|gardmann|\bbonde\b|selveier|leilending|gjestgiver|skipper|skipsreder|bestyrer|kontorist|köpman|handlare|hemmansägare|lantbrukare/],
+      ['Farm labouring class', /agricultural lab|farm lab|ag\.? lab|plough|husmann|husmand|innerst|gårdsarbeider|gardsarbeider|jordbruksarbeider|\bdreng\b|gjeter|budeie|torpare|\bdräng\b|statare/],
+      ['Unskilled working class', /labourer|navvy|coal heaver|dirt washer|charwoman|charring|sweeper|hawker|dagarbeider|daglønner|løsarbeider|arbeider\b|arbetare\b/],
+      ['Semi-skilled working class', /tjenestepike|tjenestejente|tjenestegutt|\btjener|\bpiga\b|\bkusk\b|fisker|fiskare|sjømann|matros|sjöman|fisherman|seaman|sailor|warehouse|stoker|waggoner|wagoner|(?<!engine )driver|delivering|delivery|remov|riveter's assistant|rivet heater|drayman|servant|laundry|laundress|packer|porter|press worker|wrapper|café|fettler|motorman|carter|machine tool|solderer|council worker|boot binder|capstan|driller|button|cycle trade|cycle worker/],
       ['Skilled working class', /\w/]], RANK = { 'Professional': 5, 'Lower middle class': 4, 'Skilled working class': 3, 'Semi-skilled working class': 2, 'Farm labouring class': 1.5, 'Unskilled working class': 1 };
     // A family's own wording for a job that the rules above would put in the wrong group is in its records
     // (family/jobs.json: a class, and the phrases that mean it) and is looked at first.

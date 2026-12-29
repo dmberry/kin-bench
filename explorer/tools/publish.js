@@ -47,7 +47,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').repl
 function linkCard(S, hasCard) {
   if (!S.title && !S.url) return '';
   const url = S.url ? S.url.replace(/\/?$/, '/') : '';
-  return [['og:type', 'website'], ['og:site_name', 'Kin bench'], S.title && ['og:title', S.title + ' tree'],
+  return [['og:type', 'website'], ['og:site_name', 'Kin bench'], S.title && ['og:title', /\btree$/i.test(S.title) ? S.title : S.title + ' tree'],
     ['og:description', 'A private family tree, with its records, photographs and recordings. It opens with the family passphrase.'],
     url && ['og:url', url], url && hasCard && ['og:image', url + 'card.png'], url && hasCard && ['og:image:type', 'image/png'],
     url && hasCard && ['og:image:width', '1200'], url && hasCard && ['og:image:height', '630'],
