@@ -4,6 +4,10 @@ The version is in `VERSION`. It goes up by 0.0.1 each time the framework gains s
 mended, with `python3 tools/release.py "what changed"`, which also stamps the page's files and tags the
 commit. A family repository says which version it runs with `cat kin/VERSION`.
 
+## 0.1.11
+
+- The tree can be made larger or smaller, by the buttons beside the generations or with two fingers on a touch screen, and on a narrow screen it begins with four generations.
+
 ## 0.1.10
 
 - On a phone nothing is wider than the screen: the top bar wraps, so text and the rows under it are no longer cut off at the right. A page opens at its top after a flick on an iPhone.
