@@ -48,7 +48,7 @@ def main() -> int:
     log = LOG.read_text(encoding="utf-8")
     at = log.index("\n## ")
     LOG.write_text(log[:at] + f"\n## {new}\n\n- {what}\n" + log[at:], encoding="utf-8")
-    for cmd in (["git", "add", "-A"], ["git", "commit", "-q", "-m", f"{new}: {what}"], ["git", "tag", "v" + new]):
+    for cmd in (["git", "add", "-A"], ["git", "commit", "-q", "-m", f"{new}: {what}"], ["git", "tag", "-a", "v" + new, "-m", f"{new}: {what}"]):
         subprocess.run(cmd, cwd=ROOT, check=True)
     print(f"{now} -> {new}. Push with: git push --follow-tags")
     return 0

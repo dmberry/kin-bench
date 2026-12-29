@@ -41,7 +41,7 @@
     return [deep(n, '', 'grand' + up, 'olde' + up).replace('tippolde', n === 2 ? 'olde' : 'tippolde').replace(/^(\d+)× /, function (all, k) { return k > 2 ? (k - 1) + '× ' : ''; }), 'c'];
   }
   function owner(name) { return /[sxzSXZ]$/.test(name) ? name + '’' : name + 's'; }
-  // whose: "your", "Ola Dal’s", "your wife’s", "Ola Dal’s husband’s", before a noun of the gender given
+  // whose: "your", "Eve Stone’s", "your wife’s", "Eve Stone’s husband’s", before a noun of the gender given
   var WHO = "(your(?: (?:husband|wife|spouse)’s)?|.+?’s(?: (?:husband|wife|spouse)’s)?)";
   function whose(who, g) {
     var m = /^(.*?) ?(husband|wife|spouse)’s$/.exec(who), by = m ? ' ' + { husband: 'ektemanns', wife: 'kones', spouse: 'ektefelles' }[m[2]] : '';
