@@ -264,6 +264,7 @@ def main() -> int:
 
     data = {"project": cfg.get("project") or proj.name, "root": cfg.get("root"), "start": cfg.get("explorer_start"),
             "made": datetime.now().isoformat(timespec="minutes"),
+            "kin": (CODE.parent / "VERSION").read_text(encoding="utf-8").strip() if (CODE.parent / "VERSION").exists() else None,
             "people": people, "groups": groups, "sources": sources, "leads": leads(proj / "leads.yaml"),
             "surnames": (json.loads((proj / "surnames.json").read_text(encoding="utf-8")).get("surnames", {})
                          if (proj / "surnames.json").exists() else {}),

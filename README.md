@@ -84,6 +84,13 @@ they are a rough guide. `family/jobs.json` puts a family's own wording in the cl
 A surname written as "Unknown", "Ukjent" or "?" is treated as no surname. `family/jobs.json` holds a family's own job wording where the general rules
 misplace it.
 
+## Versions
+
+`VERSION` holds the framework's version and `CHANGELOG.md` what each one brought. A family repository runs
+the version its `kin/` folder is at (`cat kin/VERSION`) and takes the latest with
+`git submodule update --remote kin`. In the framework's own repository,
+`python3 tools/release.py "what changed"` makes the next version, 0.0.1 up.
+
 ## Tests
 
 ```

@@ -1,0 +1,22 @@
+# Changes
+
+The version is in `VERSION`. It goes up by 0.0.1 each time the framework gains something or a fault is
+mended, with `python3 tools/release.py "what changed"`, which also stamps the page's files and tags the
+commit. A family repository says which version it runs with `cat kin/VERSION`.
+
+## 0.1.0
+
+The first numbered version: the framework as it stood when it was split from one family's records.
+
+- The explorer: tree, fan, person pages, people, relationships, checks, households, places, surnames,
+  photographs, sources and the research queue.
+- Maps that follow the family: they keep to the districts where its people were, open on its own towns,
+  and show where people were born, lived or died.
+- Town names matched in any alphabet. The towns list takes a Wikipedia title in any language, or a
+  position given by hand for a farm, hamlet or parish.
+- Occupations read into social classes from English, Norwegian and some Swedish words, with a family's
+  own wording in `family/jobs.json`.
+- Tools for the records: GEDCOM import, portraits and the photo inbox, index entries, the gazetteer.
+- `share`: export, lock with a passphrase, and push the family repository and its site. It refuses to
+  push a family repository that is public.
+- Settings in `kin.yaml`, and a template for a new family repository.

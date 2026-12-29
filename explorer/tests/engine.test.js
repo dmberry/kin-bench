@@ -127,4 +127,9 @@ assert.strictEqual(C.socialClass('h').why, 'own');
 assert.strictEqual(C.socialClass('w').why, 'husband');
 assert.strictEqual(C.socialClass('c').why, 'father');
 assert.strictEqual(C.socialClass('l'), null);
+// the page's files carry the framework's version, so a browser fetches the new ones
+var fs = require('fs'), path = require('path'), top = path.join(__dirname, '..', '..');
+var version = fs.readFileSync(path.join(top, 'VERSION'), 'utf8').trim();
+assert.ok(/^\d+\.\d+\.\d+$/.test(version));
+(fs.readFileSync(path.join(top, 'explorer', 'index.html'), 'utf8').match(/\?v=[0-9.]+/g) || ['']).forEach(function (v) { assert.strictEqual(v, '?v=' + version); });
 console.log('engine: all checks pass');
