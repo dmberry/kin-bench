@@ -9,23 +9,29 @@
 
   // A family's records are written in one language (`records:` in kin.yaml) and may carry the same text in others:
   // sections named "Story (en)", a table "Translations (en)" for the wording of facts, title_en on a source, and
-  // the family's own list of recurring words (family/translations/en.json). Read in another language, a record
-  // shows its translation where it has one and the text as written where it has not; `asWritten` notes which.
+  // the family's own list of recurring words (family/translations/en.json). A section may also exist only in a
+  // language of its own ("Story (sv)", for text kept as its source has it). A visitor is shown each piece in their
+  // language where the record has it, and otherwise as written; `asWritten` notes which language that is.
   function inLanguage(D) {
     var view = window.KinLang ? window.KinLang.code : 'en', from = D.records || 'en';
-    if (view === from) return;
-    var words = (D.words || {})[view] || {};
+    var words = view === from ? {} : (D.words || {})[view] || {};
     Object.keys(D.people).forEach(function (id) {
-      var p = D.people[id], own = (p.tr || {})[view] || {}, map = own.map || {};
+      var p = D.people[id], all = p.tr || {}, own = view === from ? {} : all[view] || {}, map = own.map || {};
       function put(s) { return s == null ? s : map[s] || words[s] || s; }
       p.asWritten = {};
-      ['story', 'findings', 'open'].forEach(function (k) { if (own[k]) p[k] = own[k]; else if (p[k]) p.asWritten[k] = 1; });
+      ['story', 'findings', 'open'].forEach(function (k) {
+        if (own[k]) { p[k] = own[k]; return; }
+        if (p[k]) { if (view !== from) p.asWritten[k] = from; return; }
+        var other = Object.keys(all).filter(function (c) { return all[c][k]; })[0];      // only in a language of its own
+        if (other) { p[k] = all[other][k]; if (other !== view) p.asWritten[k] = other; }
+      });
+      if (view === from) return;
       p.occ = put(p.occ); p.notable = put(p.notable); p.rel = put(p.rel);
       (p.facts || []).forEach(function (f) { f[1] = put(f[1]); f[4] = put(f[4]); });
     });
+    if (view === from) return;
     Object.keys(D.sources || {}).forEach(function (sid) { var s = D.sources[sid], own = (s.tr || {})[view] || {}; if (own.title) s.title = own.title; });
     (D.groups || []).forEach(function (g) { g.title = words[g.title] || g.title; g.note = words[g.note] || g.note; });
-    D.writtenIn = from;
   }
   function start(D) {
   inLanguage(D);
@@ -868,7 +874,7 @@
 
   // beside a heading: this text has no translation and is shown in the language it was written in
   var LANGUAGE = { en: 'English', no: 'Norwegian', nb: 'Norwegian', nn: 'Norwegian', sv: 'Swedish', da: 'Danish', de: 'German', fr: 'French', nl: 'Dutch', pl: 'Polish', uk: 'Ukrainian' };
-  function written(p, k) { return p.asWritten && p.asWritten[k] ? ' <span class="as-written">in ' + (LANGUAGE[D.writtenIn] || D.writtenIn) + ', as written</span>' : ''; }
+  function written(p, k) { var c = p.asWritten && p.asWritten[k]; return c ? ' <span class="as-written">in ' + (LANGUAGE[c] || c) + ', as written</span>' : ''; }
   function noSurname(id) {
     var c = K.children(id)[0] || K.spouses(id)[0];
     return P[id].surname ? '' : ' <span class="dim small">' + (P[id].married ? '[maiden name unknown]' : '[surname unknown]' + (c ? ', family of ' + link(c) : '')) + '</span>';

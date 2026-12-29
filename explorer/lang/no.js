@@ -181,6 +181,10 @@
     ['A generation older: (.+) \\(→\\)', 'En generasjon eldre: $1 (→)'],
     ['A generation younger: (.+) \\(←\\)', 'En generasjon yngre: $1 (←)'],
     ['(.+) ([▲▼])', '{$1} $2'],
+    ['in (\\w+), as written', function (m) {
+      var name = { English: 'engelsk', Norwegian: 'norsk', Swedish: 'svensk', Danish: 'dansk', German: 'tysk', French: 'fransk', Dutch: 'nederlandsk', Polish: 'polsk', Ukrainian: 'ukrainsk' }[m[1]];
+      return 'på ' + (name || m[1]) + ', som skrevet';
+    }],
     ['(\\d+)× great-grandparents', function (m) { return (+m[1] > 2 ? (m[1] - 1) + '× ' : '') + 'tippoldeforeldre'; }],
     ['(\\d+) of (\\d+)', '$1 av $2'],
     ['→ (.+)', '→ {$1}'],

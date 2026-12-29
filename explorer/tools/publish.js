@@ -55,11 +55,14 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').repl
 function linkCard(S, hasCard) {
   if (!S.title && !S.url) return '';
   const url = S.url ? S.url.replace(/\/?$/, '/') : '';
-  return [['og:type', 'website'], ['og:site_name', 'Kin bench'], S.title && ['og:title', /\btree$/i.test(S.title) ? S.title : S.title + ' tree'],
-    ['og:description', 'A private family tree, with its records, photographs and recordings. It opens with the family passphrase.'],
+  const english = !S.languages || /^\s*en\b/i.test(S.languages);
+  return [['og:type', 'website'], ['og:site_name', 'Kin bench'], // The card's own wording comes from kin.yaml where it is given (card_title, card_description). Without them the
+    // title is the family's title, with "tree" after it when the page's first language is English.
+    (S.card_title || S.title) && ['og:title', S.card_title || (english && !/\btree$/i.test(S.title) ? S.title + ' tree' : S.title)],
+    ['og:description', S.card_description || 'A private family tree, with its records, photographs and recordings. It opens with the family passphrase.'],
     url && ['og:url', url], url && hasCard && ['og:image', url + 'card.png'], url && hasCard && ['og:image:type', 'image/png'],
     url && hasCard && ['og:image:width', '1200'], url && hasCard && ['og:image:height', '630'],
-    url && hasCard && S.title && ['og:image:alt', 'Kin bench: ' + S.title.replace(/^The /, 'the ') + ', a private family tree']]
+    url && hasCard && S.title && ['og:image:alt', english ? 'Kin bench: ' + S.title.replace(/^The /, 'the ') + ', a private family tree' : 'Kin bench: ' + S.title]]
     .filter(Boolean).map(([k, v]) => '<meta property="' + k + '" content="' + esc(v) + '">').join('\n') +
     (url && hasCard ? '\n<meta name="twitter:card" content="summary_large_image">' : '');
 }

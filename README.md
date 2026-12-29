@@ -114,7 +114,14 @@ a visitor reading in that language sees it:
   A person's own table comes first.
 
 Where there is no translation the text is shown as written, and a story or notes section says so beside its
-heading. Dates are shown as the records give them.
+heading, naming the language. Dates are shown as the records give them.
+
+A family's records may be mixed. Set `records:` to the language most of the writing is in. A section kept
+in another language, as its source has it, is given under that language alone: `## Story (sv)` with no plain
+`## Story`. It is shown to everyone, with its language named.
+
+The card a link to the page shows takes its title from `title:` in `kin.yaml`. `card_title:` and
+`card_description:` give it other wording, for a page that opens in a language other than English.
 
 ## Versions
 

@@ -5,3 +5,5 @@ url: https://example.github.io/stone/   # where the shared page is served
 keychain: stone-share                   # the macOS Keychain name the passphrase is stored under
 languages: en                           # the languages the page offers, the first being the one it opens in: en, no
 records: en                             # the language the records are written in
+# card_title: ...                       # the title a link to the page shows, if not the family's title
+# card_description: ...                 # the line under it, in the family's own language
