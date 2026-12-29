@@ -4,6 +4,10 @@ The version is in `VERSION`. It goes up by 0.0.1 each time the framework gains s
 mended, with `python3 tools/release.py "what changed"`, which also stamps the page's files and tags the
 commit. A family repository says which version it runs with `cat kin/VERSION`.
 
+## 0.1.12
+
+- The key under the tree stays in view when the chart is scrolled sideways.
+
 ## 0.1.11
 
 - The tree can be made larger or smaller, by the buttons beside the generations or with two fingers on a touch screen, and on a narrow screen it begins with four generations.
