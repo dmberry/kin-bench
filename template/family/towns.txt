@@ -1,0 +1,4 @@
+# One line for each town the records name: name | Wikipedia title | spellings, separated by ";".
+# Without a third part the name itself is the spelling; with one, "=" stands for the name.
+# The title may be in another Wikipedia (no:Bø (Telemark)) or a position given by hand (@59.41, 9.07).
+# Then run: python3 kin/tools/gazetteer.py

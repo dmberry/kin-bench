@@ -1,9 +1,9 @@
 # Nothing of any family belongs in this repository. These are here in case the framework is run
 # from inside itself by mistake.
-_local/
+/_local/
 _tmp/
-data/
-family/
+/data/
+/family/
 *.enc
 .DS_Store
 __pycache__/
