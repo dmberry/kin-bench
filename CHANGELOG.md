@@ -4,6 +4,10 @@ The version is in `VERSION`. It goes up by 0.0.1 each time the framework gains s
 mended, with `python3 tools/release.py "what changed"`, which also stamps the page's files and tags the
 commit. A family repository says which version it runs with `cat kin/VERSION`.
 
+## 0.1.10
+
+- On a phone nothing is wider than the screen: the top bar wraps, so text and the rows under it are no longer cut off at the right. A page opens at its top after a flick on an iPhone.
+
 ## 0.1.9
 
 - For Safari and iPhones: the tree no longer has a sideways-scrolling box of its own, so the page can be moved down, and it opens on the person it starts from; map tiles are toned and placed singly, for a small map that stayed grey until zoomed.
