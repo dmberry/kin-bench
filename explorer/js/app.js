@@ -340,7 +340,13 @@
     K.ancestors(start).forEach(function (e) { if (e.gen + 1 > depth) depth = e.gen + 1; });   // how far back this person's lines go
     var gens = st.gens == null ? depth : Math.max(1, Math.min(st.gens, depth)), BH = 54, SH = 21, STUB = 18, VG = 5, GAP = 14;
     var avail = Math.max(320, main.clientWidth - 40);
-    var W = Math.max(92, Math.min(210, Math.floor((avail - (gens - 1) * GAP) / gens)));
+    // A box is as wide as the window allows, and never narrower than the family's names need on two lines: where names
+    // run long (a patronymic and a farm) the chart scrolls sideways before it cuts them.
+    var lens = K.ids.map(function (id) { return (P[id].name || '').length; }).sort(function (x, y) { return x - y; });
+    var need = Math.max(104, Math.min(190, 66 + 3.1 * (lens[Math.floor(lens.length * 0.9)] || 0)));
+    var long = (lens[Math.floor(lens.length * 0.9)] || 0) >= 26;      // long names get a third line, in a taller box
+    if (long) BH = 66;
+    var W = Math.max(need, Math.min(240, Math.floor((avail - (gens - 1) * GAP) / gens)));
     var nodes = [], deepest = 0;
     // each node's height: its own box with its brothers and sisters under it, or its parents' two blocks, whichever is taller
     function measure(id, g) {
@@ -406,7 +412,7 @@
       tlink('fan', 'Fan chart of this person', href({ tab: 'fan' })) + tlink('card', 'Open this person', href({ tab: 'person' }));
     return (note ? '<p class="dim small">' + note.trim() + '</p>' : '') +
       strip('Children', kids) + (st.sibs ? '' : strip('Brothers and sisters', sibs)) + strip('Married', sp) +
-      '<div class="ped-wrap"><div class="ped' + (W < 135 ? ' narrow' : '') + '" style="width:' + Math.max(width, right) + 'px;height:' + height + 'px"><svg width="' + Math.max(width, right) + '" height="' + height + '">' + paths + '</svg>' + html + '</div></div>' +
+      '<div class="ped-wrap"><div class="ped' + (W < 135 ? ' narrow' : '') + (long ? ' long' : '') + '" style="width:' + Math.max(width, right) + 'px;height:' + height + 'px"><svg width="' + Math.max(width, right) + '" height="' + height + '">' + paths + '</svg>' + html + '</div></div>' +
       '<div class="legend"><span><i style="background:var(--male-soft);border-left:3px solid var(--male)"></i>male</span><span><i style="background:var(--female-soft);border-left:3px solid var(--female)"></i>female</span>' +
       '<span><i style="border-bottom:3px solid var(--maple)"></i>cites only family trees</span>' +
       '<span><i style="border-right:3px solid var(--ultra)"></i>line continues, click to follow</span><span><i style="border-right:3px dotted var(--verm)"></i>line stops here</span><span><i style="border:1px dashed var(--grey)"></i>possible parent, not proved</span><span><b class="fold-key">−</b> hide a branch, <b class="fold-key">+</b> bring it back</span><span><b class="todo-i">i</b> hover for details, click to hold them open</span>' +

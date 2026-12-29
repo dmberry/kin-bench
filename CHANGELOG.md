@@ -4,6 +4,10 @@ The version is in `VERSION`. It goes up by 0.0.1 each time the framework gains s
 mended, with `python3 tools/release.py "what changed"`, which also stamps the page's files and tags the
 commit. A family repository says which version it runs with `cat kin/VERSION`.
 
+## 0.1.5
+
+- The tree's boxes are as wide as the family's names need, with a smaller name font and a third line where names run long; the chart scrolls sideways before it cuts a name.
+
 ## 0.1.4
 
 - Norwegian: stories and notes are left wholly as written, map lists and more fact names are in Norwegian.
