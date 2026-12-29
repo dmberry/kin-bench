@@ -9,7 +9,7 @@ and use this one as a folder inside it.
 ## A family repository
 
 ```
-my-family/              private
+stone-tree/             private
   family/               the records: a kintrace project (people/, sources/, media/, kintrace.yaml)
   kin/                  this framework, as a git submodule
   kin.yaml              settings: the family's title, where its shared page is, the Keychain name
@@ -19,10 +19,14 @@ my-family/              private
   _local/               made by the export: the explorer with the family's data. Never committed
 ```
 
+A family repository is named `<family name>-tree`, for example `stone-tree`, and its site's folder
+`<family name>-site`. The `title` in `kin.yaml` ends in "family" ("The Stone family"): the card a link shows
+adds "tree" to it.
+
 To start one:
 
 ```
-mkdir my-family && cd my-family && git init
+mkdir stone-tree && cd stone-tree && git init
 git submodule add https://github.com/dmberry/kin-bench kin
 cp kin/template/kin.yaml kin/template/share . && cp kin/template/gitignore .gitignore
 cp -R kin/template/PHOTOS_TO_BE_IMPORTED kin/template/family .

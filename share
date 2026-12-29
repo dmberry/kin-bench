@@ -18,7 +18,7 @@ KIN="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 [ -f family/kintrace.yaml ] || { echo "Run this from the top of a family repository (the folder that holds family/)."; exit 1; }
 setting() { [ -f kin.yaml ] && sed -n "s/^$1:[[:space:]]*//p" kin.yaml | sed 's/[[:space:]]#.*$//; s/^["'"'"']//; s/["'"'"'][[:space:]]*$//' | head -1; }
 SITE="$(setting site)"; URL="$(setting url)"; KEY="$(setting keychain)"
-[ -n "$SITE" ] || { echo "kin.yaml needs a line such as: site: ../my-family-site"; exit 1; }
+[ -n "$SITE" ] || { echo "kin.yaml needs a line such as: site: ../stone-site"; exit 1; }
 
 # The family repository must be private before anything is pushed from it.
 if command -v gh >/dev/null && git remote get-url origin >/dev/null 2>&1; then
