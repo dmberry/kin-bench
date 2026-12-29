@@ -94,6 +94,15 @@ assert.strictEqual(at('Ashton, Sheffield'), 'Ashton');
 assert.strictEqual(at('Ashton Keynes, Wiltshire'), 'Ashton Keynes');
 assert.strictEqual(at('3 Apr 1881, 9 Barnsley Road, Rotherham'), 'Rotherham');
 assert.strictEqual(at('Yorkshire, England'), null);
+var N = KinEngine({ root: 'a', sources: {}, people: { a: { name: 'A' } }, towns: [['Bø', 59.4, 9.06, 'Bø'], ['Ålesund', 62.47, 6.15, 'Ålesund|Aalesund'], ['Stoke-on-Trent', 53, -2.18, 'Stoke\\-on\\-Trent'], ['Voss', 60.63, 6.42, 'Voss']] });
+function no(s) { var t = N.locate(s); return t && t.name; }
+assert.strictEqual(no('Bø, Telemark'), 'Bø');
+assert.strictEqual(no('Bøen farm'), null);
+assert.strictEqual(no('Aalesund, Norway'), 'Ålesund');
+assert.strictEqual(no('ålesund'), 'Ålesund');
+assert.strictEqual(no('Stoke-on-Trent, Staffordshire'), 'Stoke-on-Trent');
+assert.strictEqual(no('Vossevangen'), null);
+assert.strictEqual(no('12 Voss gate, Oslo'), null);
 assert.strictEqual(K.jobClass('Agricultural labourer (1841)'), 'Farm labouring class');
 assert.strictEqual(K.jobClass('Iron caster (1901)'), 'Skilled working class');
 assert.strictEqual(K.jobClass('Factory engine driver (1901)'), 'Skilled working class');

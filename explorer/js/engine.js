@@ -313,7 +313,12 @@
     // Where on the map a place in the records is: the first town its text names, so "7 Mill Street, Sheffield" is
     // Sheffield. A town's name inside a street or district ("Barnsley Road", "Thirsk registration district") does not count.
     var TOWNS = (data.towns || []).map(function (t) {
-      return { name: t[0], lat: t[1], lon: t[2], re: new RegExp("(?<![A-Za-z'])(?:" + t[3] + ")(?![A-Za-z])(?! (?:Road|Rd|Street|St|Lane|Avenue|Terrace|Villas|Close|Cres[cs]?ent|Drive|Grove|Court|Passage|Hospital|Workhouse|Union|registration|district)\\b)", 'i') };
+      // Letters of any alphabet end a name, so "Bø" is not found inside "Bøen". A spelling that cannot be read
+      // that way (an old pattern with its own escapes) is read as plain Latin letters.
+      var tail = "(?! (?:Road|Rd|Street|St|Lane|Avenue|Terrace|Villas|Close|Cres[cs]?ent|Drive|Grove|Court|Passage|Hospital|Workhouse|Union|registration|district|gate|gata|vei|veien|vegen)\\b)", re;
+      try { re = new RegExp("(?<![\\p{L}'])(?:" + String(t[3]).replace(/\\([-' ,])/g, '$1') + ")(?![\\p{L}])" + tail, 'iu'); }
+      catch (e) { re = new RegExp("(?<![A-Za-z'])(?:" + t[3] + ")(?![A-Za-z])" + tail, 'i'); }
+      return { name: t[0], lat: t[1], lon: t[2], re: re };
     }), townCache = {};
     function locate(text) {
       if (!text) return null;

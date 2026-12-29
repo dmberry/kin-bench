@@ -914,8 +914,27 @@
       .filter(function (id) { var g = m.get(id); return full || (g != null && g >= st.g0 && g <= st.g1); });
   }
   function mapRange() { var lo = 0, hi = 0; genMap().forEach(function (g) { lo = Math.min(lo, g); hi = Math.max(hi, g); }); return [lo, hi]; }
-  // The maps keep to Britain and Ireland: one place overseas would shrink the rest to a dot. Places further off are given in words.
-  function inBritain(p) { return p.lat > 49 && p.lat < 61 && p.lon > -11 && p.lon < 2.2; }
+  // The maps keep to the parts of the world the family lived in: one place far off would shrink the rest to a dot.
+  // Towns within about 300 km of one another make a district, by way of the towns between them. A district is
+  // kept if it is the largest or holds a twentieth of the births and deaths. Places outside are given in words.
+  var HOME = null;
+  function homeTowns() {
+    if (HOME) return HOME;
+    var at = {}, total = 0;
+    K.ids.forEach(function (id) {
+      [P[id].bp, P[id].dp].forEach(function (s) { var t = K.locate(s); if (t) { (at[t.name] = at[t.name] || { t: t, n: 0 }).n++; total++; } });
+    });
+    var pts = Object.keys(at).map(function (k) { return at[k]; }), group = pts.map(function (x, i) { return i; });
+    function top(i) { while (group[i] !== i) i = group[i] = group[group[i]]; return i; }
+    function km(a, b) { var y = (a.lat - b.lat) * 111, x = (a.lon - b.lon) * 111 * Math.cos((a.lat + b.lat) * Math.PI / 360); return Math.sqrt(x * x + y * y); }
+    for (var i = 0; i < pts.length; i++) for (var j = i + 1; j < pts.length; j++) if (km(pts[i].t, pts[j].t) < 300) group[top(i)] = top(j);
+    var size = {}, most = 0;
+    pts.forEach(function (x, i) { var g = top(i); size[g] = (size[g] || 0) + x.n; most = Math.max(most, size[g]); });
+    HOME = {};
+    pts.forEach(function (x, i) { var n = size[top(i)]; if (n === most || n * 20 >= total) HOME[x.t.name] = 1; });
+    return HOME;
+  }
+  function inBritain(p) { return !!homeTowns()[p.name]; }
   function mapPoints() {
     var at = {}, none = 0, vague = 0, away = 0, ids = mapPeople();
     ids.forEach(function (id) {
@@ -933,7 +952,7 @@
     var who = st.g0 <= r[0] && st.g1 >= r[1] ? 'All generations' : st.g0 === st.g1 ? genName(st.g0) + ' generation' : 'from ' + genName(st.g0) + ' generation to ' + genName(st.g1);
     who = who.charAt(0).toUpperCase() + who.slice(1);
     return '<b>' + esc(who) + '</b>' + (years.length ? ', born ' + years[0] + (years.length > 1 ? ' to ' + years[years.length - 1] : '') : '') + '. ' + placed + ' placed in ' + d.list.length + ' towns' +
-      '<span class="dim">' + (d.away ? '; ' + d.away + ' overseas, not on the map' : '') + (d.vague ? '; ' + d.vague + ' with no town named' : '') + (d.none ? '; ' + d.none + ' with no place recorded' : '') + '</span>';
+      '<span class="dim">' + (d.away ? '; ' + d.away + ' far from the rest, not on the map' : '') + (d.vague ? '; ' + d.vague + ' with no town named' : '') + (d.none ? '; ' + d.none + ' with no place recorded' : '') + '</span>';
   }
   V.map = function () {
     var r = mapRange();
@@ -1016,7 +1035,7 @@
     out.forEach(function (s, i) { s.text = String(i + 1); s.what = s.did.map(function (w) { return w + (s.by[w].length ? ' ' + s.by[w].sort().join(', ') : ''); }).join('; '); s.label = s.name + ': ' + s.what; });
     return out;
   }
-  function onMap(list) { var home = list.filter(inBritain); return home.length ? home : list; }      // someone whose whole life was overseas still has a map
+  function onMap(list) { var home = list.filter(inBritain); return home.length ? home : list; }      // someone whose whole life was elsewhere still has a map
   function spotsHTML(id) {
     var list = spots(id);
     return list.length ? '<h3>Places</h3><div class="spots"><div class="spotmap" data-spots="' + esc(id) + '"></div><ol>' + list.map(function (s) { return '<li><b>' + esc(s.name) + '</b> ' + esc(s.what) + (onMap(list).indexOf(s) < 0 ? ' <span class="dim">(not on the map)</span>' : '') + '</li>'; }).join('') + '</ol></div>' : '';

@@ -68,9 +68,12 @@ unrelated words.
 
 ## What is general and what is not yet
 
-The explorer's wording, its reading of occupations into social classes, and its maps were written for
-families in England and Wales. A family elsewhere needs its own `family/towns.txt`, and the maps keep to
-Britain and Ireland for now. `family/jobs.json` holds a family's own job wording where the general rules
+The maps follow the family: they show the parts of the world where a twentieth or more of the births and
+deaths are, and give the few places further off in words. `family/towns.txt` lists the towns, with a
+Wikipedia title in any language or a position given by hand, and names are matched in any alphabet.
+
+The explorer's wording and its reading of occupations into social classes were written for families in
+England and Wales. `family/jobs.json` holds a family's own job wording where the general rules
 misplace it.
 
 ## Tests
