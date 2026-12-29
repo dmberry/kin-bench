@@ -1203,7 +1203,7 @@
       var n = t[0] === 'checks' ? CHECKS.filter(function (c) { return inScope(c.id); }).length : t[0] === 'people' ? K.ids.filter(inScope).length : '';
       return '<a href="' + href({ tab: t[0] }) + '"' + (st.tab === t[0] ? ' class="on"' : '') + '>' + t[1] + (n !== '' ? '<span class="count">' + n + '</span>' : '') + '</a>';
     }).join('') + '</div>' : '');
-    var top = keep ? main.scrollTop : 0;
+    var top = keep ? main.scrollTop : 0, across = keep ? main.scrollLeft : 0;
     tb = { title: '', items: '' };
     var html = V[st.tab]();
     var bar = document.getElementById('toolbar');
@@ -1211,6 +1211,10 @@
     bar.hidden = !tb.title && !tb.items && !SIDED[st.tab];
     main.innerHTML = html;
     main.scrollTop = top;
+    // A tall tree opens on the person it starts from, who stands half way down its left edge, and not on the empty corner above.
+    var first = !keep && st.tab === 'pedigree' && main.querySelector('.ped > .pbox.focus, .ped > .pbox[style*="left:0px"]');
+    if (first) main.scrollTop = Math.max(0, first.offsetTop + first.offsetParent.offsetTop - main.offsetTop - (main.clientHeight - first.offsetHeight) / 2);
+    main.scrollLeft = across;
     document.title = (st.tab === 'person' || st.tab === 'pedigree' ? P[st.p].name + ' · ' : '') + 'Kin bench';
     if (keep && keep.id) { var el = document.getElementById(keep.id); if (el) { el.focus(); if (el.setSelectionRange && keep.pos != null) el.setSelectionRange(keep.pos, keep.pos); } }
   }

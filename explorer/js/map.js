@@ -34,13 +34,13 @@
       im.draggable = false;
       im.onerror = function () {
         if (held[key] !== im) return;
-        var at = im.style.transform;
+        var left = im.style.left, top = im.style.top;
         im.remove();
         delete held[key];
-        if (asked[key] < 4) setTimeout(function () { if (!held[key] && el.isConnected) fetchTile(key, url).style.transform = at; }, 1200 * asked[key]);
+        if (asked[key] < 4) setTimeout(function () { if (!held[key] && el.isConnected) { var again = fetchTile(key, url); again.style.left = left; again.style.top = top; } }, 1200 * asked[key]);
       };
-      im.src = url;
       tiles.appendChild(im);
+      im.src = url;
       return im;
     }
     function draw() {
@@ -52,7 +52,8 @@
           var key = z + '/' + tx + '/' + ty, im = held[key];
           if (!im && (asked[key] || 0) < 4) im = fetchTile(key, 'https://tile.openstreetmap.org/' + z + '/' + ((tx % n) + n) % n + '/' + ty + '.png');
           if (!im) continue;
-          im.style.transform = 'translate(' + Math.round(tx * T - ox) + 'px,' + Math.round(ty * T - oy) + 'px)';
+          im.style.left = Math.round(tx * T - ox) + 'px';
+          im.style.top = Math.round(ty * T - oy) + 'px';
           keep[key] = true;
         }
       }
