@@ -34,6 +34,7 @@
     (D.groups || []).forEach(function (g) { g.title = words[g.title] || g.title; g.note = words[g.note] || g.note; });
   }
   function start(D) {
+  if (window.KinLang && window.KinLang.add) window.KinLang.add((D.words || {})[window.KinLang.code]);
   inLanguage(D);
   var K = window.KinEngine(D), P = K.people, S = K.sources, TREE_ROOT = K.root && P[K.root] ? K.root : K.ids[0], START = D.start && P[D.start] ? D.start : TREE_ROOT;
   // ROOT is the person relationships are stated from: the one the viewer picked with "This is me" (kept in this
@@ -98,7 +99,10 @@
     Object.keys(firsts).forEach(function (f) { if (firsts[f].length === 1 && f.length > 3 && f !== first(id) && !map[f]) map[f] = firsts[f][0]; });
     nameKeys(id).forEach(function (k) { delete map[k]; });          // not the person themself
     var keys = Object.keys(map).sort(function (a, b) { return b.length - a.length; });
-    var re = keys.length ? new RegExp('(^|[^A-Za-z])(' + keys.map(function (k) { return esc(k).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')(?![A-Za-z])', 'g') : null;
+    var body = keys.map(function (k) { return esc(k).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|'), re = null;
+    if (keys.length) {      // a name ends where the letters end, in any alphabet: "Bjørn" is not found inside a longer word
+      try { re = new RegExp('(^|[^\\p{L}])(' + body + ')(?![\\p{L}])', 'gu'); } catch (e) { re = new RegExp('(^|[^A-Za-z])(' + body + ')(?![A-Za-z])', 'g'); }
+    }
     return (nameCache[id] = { map: map, re: re });
   }
   function linkNames(html, id) {
@@ -111,7 +115,7 @@
         if (name.indexOf(' ') < 0 && /^\s+[A-Z]/.test(whole.slice(at + m.length))) return m;      // a first name that begins a longer name is left alone
         if (name.indexOf(' ') < 0 && /\b(?:St|Saint)\.?\s*$/.test(whole.slice(0, at) + pre)) return m;      // and so is a saint: St Paul's Church
         var pid = ix.map[name.replace(/&#39;/g, "'").replace(/&amp;/g, '&')] || ix.map[name]; if (!pid) return m;
-        var shown = name.indexOf(' ') < 0 ? esc(name + ' ' + P[pid].name.split(/\s+/).pop()) : name;      // a first name alone is shown with the surname
+        var all = P[pid].name.split(/\s+/), shown = name.indexOf(' ') < 0 && all.length > 1 ? esc(name + ' ' + all.pop()) : name;      // a first name alone is shown with the surname, if the person has one
         return pre + '<a class="nm-link" href="' + href({ tab: 'person', p: pid }) + '">' + shown + '</a>'; });
     }).join('');
   }

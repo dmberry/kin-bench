@@ -90,6 +90,9 @@ The explorer is written in English and can be shown in other languages. `languag
 ones a family's page offers, for example `languages: no, en`. The first is the one the page opens in. With
 two or more, a switch appears in the top bar, and each visitor's choice is kept in their own browser.
 
+How the wording is kept whole, and how to add a language, is in `explorer/lang/README.md`: a check opens
+every view in every language and fails on any of the page's own wording left in English.
+
 A language is one file, `explorer/lang/<code>.js`: the page's wording in that language, and rules for text
 with a name or a number in it or text the pack works out, such as relationships. `explorer/lang/no.js`
 (Norwegian, bokmål) is the model for another. Wording the pack does not have stays in English.
