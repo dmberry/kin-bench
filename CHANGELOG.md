@@ -4,6 +4,10 @@ The version is in `VERSION`. It goes up by 0.0.1 each time the framework gains s
 mended, with `python3 tools/release.py "what changed"`, which also stamps the page's files and tags the
 commit. A family repository says which version it runs with `cat kin/VERSION`.
 
+## 0.1.7
+
+- Maps ask again for a tile that fails to arrive, and redraw when their box changes size, for a small map that opened grey.
+
 ## 0.1.6
 
 - Portraits: a crop at the bottom edge is square again; --zoom stands back from or closes in on a face, filling past the edge from the picture's own background, and --left moves the crop across.
