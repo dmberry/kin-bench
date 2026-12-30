@@ -33,8 +33,9 @@ cp -R kin/template/PHOTOS_TO_BE_IMPORTED kin/template/family .
 ```
 
 then edit `kin.yaml` (`project:`, `root:`, the person relationships are counted from, and `start:`, the person
-the explorer opens on). `family/CLAUDE.md` holds the rules the research agents work by, with the format of
-the records; it is the family's own copy, to change as the family decides. Keep the repository private:
+the explorer opens on). `family/CLAUDE.md` is what the research agents read. It brings in the framework's
+shared rules (`rules/agents.md`, with the format of the records) by the line `@../kin/rules/agents.md`, and
+adds what holds for the family alone. Updating the framework updates the shared rules for every family. Keep the repository private:
 `share` refuses to push one that GitHub reports as public.
 
 A repository set up earlier with kintrace keeps working. `python3 kin/tools/migrate_from_kintrace.py` moves it

@@ -8,8 +8,8 @@ Run at the top of the family repository. It
 - writes `project:`, `root:` and `start:` from family/kintrace.yaml into kin.yaml, where kin.yaml lacks them;
 - moves kintrace's own files (family/kintrace.yaml, family/.kintrace/, and the agents and commands in
   family/.claude/) into _tmp/kintrace-retired/, so nothing is lost;
-- leaves family/CLAUDE.md as it is. kin/template/family/CLAUDE.md holds the framework's rules, for the
-  family's session to take what it needs into its own file.
+- leaves family/CLAUDE.md as it is. kin/rules/agents.md holds the framework's shared rules, which a family's
+  file brings in with the line `@../kin/rules/agents.md`.
 Standard library only.
 """
 import re
@@ -61,7 +61,7 @@ def main() -> int:
         shutil.move(str(p), str(to))
     left = [ln for ln in (fam / "CLAUDE.md").read_text(encoding="utf-8").splitlines() if re.search(r"kintrace", ln, re.I)] if (fam / "CLAUDE.md").exists() else []
     if left:
-        print(f"family/CLAUDE.md still names kintrace on {len(left)} lines; see kin/template/family/CLAUDE.md for the framework's rules.")
+        print(f"family/CLAUDE.md still names kintrace on {len(left)} lines; its shared rules are in kin/rules/agents.md.")
     return 0
 
 
