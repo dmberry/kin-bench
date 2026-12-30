@@ -14,7 +14,7 @@ var only = process.argv[2];
 if (only) packs = packs.filter(function (c) { return c === only; });
 var VIEWS = ['overview', 'pedigree', 'fan', 'relation&a=me&b=cous2', 'people', 'surnames', 'households', 'map', 'places', 'burials', 'photos', 'research', 'checks', 'sources',
   'person&p=gf', 'person&p=ggf', 'person&p=me', 'person&p=mgm', 'pedigree&p=gf&side=father', 'relation&a=me&b=hf',
-  'person&p=fa&do=me', 'people&do=me', 'overview&do=me', 'pedigree&do=me', 'person&p=cous2&do=me', 'person&p=husb', 'burials&side=mother', 'map&side=father', 'photos&do=pick'];
+  'person&p=fa&do=me', 'people&do=me', 'overview&do=me', 'pedigree&do=me', 'person&p=cous2&do=me', 'person&p=husb', 'burials&side=mother', 'map&side=father', 'photos&do=pick', 'help'];
 // what may stay as it is: names of things, and the family's own words
 // Also the wording of a record's own cells, which the fixture cannot mark: a census reference as a tree file gives it, and
 // a date as a researcher writes it in a fact ("3 Mar 1870"). A date the page writes out itself has the month in full.

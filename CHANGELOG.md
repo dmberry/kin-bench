@@ -4,6 +4,10 @@ The version is in `VERSION`. It goes up by 0.0.1 each time the framework gains s
 mended, with `python3 tools/release.py "what changed"`, which also stamps the page's files and tags the
 commit. A family repository says which version it runs with `cat kin/VERSION`.
 
+## 0.1.18
+
+- A dot shows how sure a fact is when the pointer rests on it or it is tapped, and a help page behind the ? in the top bar explains every mark on the site.
+
 ## 0.1.17
 
 - The move-over tool leaves family/.claude/settings.json, the agents' permissions, where it is, and moves only kintrace's agents and commands. The template carries a settings file that denies removing folders, sudo, pushing and reading secret files.

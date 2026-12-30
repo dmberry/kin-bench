@@ -46,6 +46,7 @@ assert.strictEqual(t('wife of a second cousin of one of your great-grandparents'
 assert.strictEqual(t('your wife’s great-grandfather'), 'din kones oldefar');
 assert.strictEqual(t('c. 1800–c. 1880'), 'ca. 1800–ca. 1880');
 assert.strictEqual(t('3 of 16'), '3 av 16');
+assert.strictEqual(t('Documented: read in a record'), 'Dokumentert: lest i en kilde');
 assert.strictEqual(t('born 1790; died 1868'), 'født 1790; død 1868');
 assert.strictEqual(t('York: worked 1657, 1660'), 'York: arbeidet 1657, 1660');
 assert.strictEqual(t('Property'), 'Eiendom');
