@@ -6,8 +6,9 @@
 
 Run at the top of the family repository. It
 - writes `project:`, `root:` and `start:` from family/kintrace.yaml into kin.yaml, where kin.yaml lacks them;
-- moves kintrace's own files (family/kintrace.yaml, family/.kintrace/, and the agents and commands in
-  family/.claude/) into _tmp/kintrace-retired/, so nothing is lost;
+- moves kintrace's own files (family/kintrace.yaml, family/.kintrace/, and kintrace's agents and commands in
+  family/.claude/) into _tmp/kintrace-retired/, so nothing is lost. family/.claude/settings.json, which holds
+  the agents' permissions, stays where it is;
 - leaves family/CLAUDE.md as it is. kin/rules/agents.md holds the framework's shared rules, which a family's
   file brings in with the line `@../kin/rules/agents.md`.
 Standard library only.
@@ -36,9 +37,13 @@ def main() -> int:
     add = [(new, was[k]) for new, k in (("project", "project"), ("root", "root"), ("start", "explorer_start"))
            if not have.get(new) and was.get(k) not in (None, "", "null")]
     retire = [p for p in (old, fam / ".kintrace") if p.exists()]
+    # kintrace's agents and commands go; family/.claude/settings.json stays where it is. It holds the agents'
+    # permissions (what they may not run or read), and moving it would loosen them.
     claude = fam / ".claude"
-    if claude.is_dir() and (KINTRACE_AGENTS & {f.name for f in (claude / "agents").glob("*.md")} or (claude / "commands").is_dir()):
-        retire.append(claude)
+    if (claude / "agents").is_dir() and KINTRACE_AGENTS & {f.name for f in (claude / "agents").glob("*.md")}:
+        retire.append(claude / "agents")
+    if (claude / "commands").is_dir() and any(f.name.startswith("kin-") for f in (claude / "commands").glob("*.md")):
+        retire.append(claude / "commands")
     for k, v in add:
         print(f"kin.yaml: {k}: {v}")
     for p in retire:

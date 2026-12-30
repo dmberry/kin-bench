@@ -4,6 +4,10 @@ The version is in `VERSION`. It goes up by 0.0.1 each time the framework gains s
 mended, with `python3 tools/release.py "what changed"`, which also stamps the page's files and tags the
 commit. A family repository says which version it runs with `cat kin/VERSION`.
 
+## 0.1.17
+
+- The move-over tool leaves family/.claude/settings.json, the agents' permissions, where it is, and moves only kintrace's agents and commands. The template carries a settings file that denies removing folders, sudo, pushing and reading secret files.
+
 ## 0.1.16
 
 - The rules for research agents are shared: rules/agents.md in the framework, which a family's family/CLAUDE.md reads in with @../kin/rules/agents.md and adds its own below. An update to the framework updates them for every family.
