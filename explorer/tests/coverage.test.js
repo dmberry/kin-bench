@@ -14,7 +14,7 @@ var only = process.argv[2];
 if (only) packs = packs.filter(function (c) { return c === only; });
 var VIEWS = ['overview', 'pedigree', 'fan', 'relation&a=me&b=cous2', 'people', 'surnames', 'households', 'map', 'places', 'burials', 'photos', 'research', 'checks', 'sources',
   'person&p=gf', 'person&p=ggf', 'person&p=me', 'person&p=mgm', 'pedigree&p=gf&side=father', 'relation&a=me&b=hf',
-  'person&p=fa&do=me', 'people&do=me', 'overview&do=me', 'pedigree&do=me', 'person&p=cous2&do=me', 'person&p=husb', 'burials&side=mother', 'map&side=father'];
+  'person&p=fa&do=me', 'people&do=me', 'overview&do=me', 'pedigree&do=me', 'person&p=cous2&do=me', 'person&p=husb', 'burials&side=mother', 'map&side=father', 'photos&do=pick'];
 // what may stay as it is: names of things, and the family's own words
 // Also the wording of a record's own cells, which the fixture cannot mark: a census reference as a tree file gives it, and
 // a date as a researcher writes it in a fact ("3 Mar 1870"). A date the page writes out itself has the month in full.
@@ -33,6 +33,7 @@ function act() {
     fire(i, 'mouseover'); fire(i, 'mouseenter'); fire(i, 'click');                       // a person's card
     fire(document.querySelector('.km-mark'), 'click');                                    // the people at a place on the map
     fire(document.querySelector('.chip.has-def'), 'click');                               // a surname's entry
+    if (/[#&]do=pick/.test(location.hash)) { fire(document.querySelector('[data-pk="place"]'), 'click'); setTimeout(function () { fire(document.querySelector('[data-ptheme]'), 'click'); }, 200); }
   }, 1000);
   setTimeout(function () {
     var p = document.createElement('pre');

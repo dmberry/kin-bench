@@ -64,7 +64,8 @@ var P = {
 module.exports = {
   project: w('The Stone family'), root: 'me', start: 'gf', made: '2026-01-01T10:00', kin: '0.0.0', people: P, sources: S,
   groups: [{ img: 'data/groups/none.jpg', title: w('Wedding 1899'), date: '1899', people: ['gf', 'gm'], others: [w('A friend')], theme: w('Weddings'), order: w('left to right'), by: 'ggf', byNote: w('presumably'), note: w('Outside the church') },
-    { img: 'data/groups/none2.jpg', title: w('Mill Street'), theme: w('Places'), people: ['ggf'], place: true }],
+    { img: 'data/groups/none2.jpg', title: w('Mill Street'), date: '1880', theme: w('Places'), people: ['ggf'], place: true },
+    { img: 'data/groups/none3.jpg', title: w('Hull Daily Mail'), theme: w('Papers'), people: ['gf'], kind: 'newspaper' }],
   leads: [{ id: 'L001', person: 'gf', kind: 'verify', goal: w('Confirm the birth'), status: 'needs_human', p_success: '0.5', value: '4', cost: '1', attempts: '1', record_sets: [w('Birth index')], notes: w('Not searchable'), last_result: w('Not confirmed'), updated: '2026-01-01 10:00' },
     { id: 'L002', person: 'ggf', kind: 'extend', goal: w('Find his parents'), status: 'open', p_success: '0.2', value: '5', cost: '3', attempts: '0', record_sets: [] },
     { id: 'L003', person: 'gm', kind: 'find', goal: w('Her baptism'), status: 'done', p_success: '0.9', value: '2', cost: '1', attempts: '2', record_sets: [] },

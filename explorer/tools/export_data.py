@@ -302,7 +302,7 @@ def main() -> int:
                            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             groups.append({k: v for k, v in {"img": "data/groups/" + name, "title": g.get("title"), "date": g.get("date"), "people": g.get("people") or [],
                                              "theme": g.get("theme"), "place": g.get("place"), "others": g.get("others"), "where": g.get("where"), "order": g.get("order"), "by": g.get("by"),
-                                             "byNote": g.get("by_note"), "note": g.get("caption")}.items() if v})
+                                             "byNote": g.get("by_note"), "note": g.get("caption"), "kind": g.get("kind")}.items() if v})
 
     data = {"project": cfg.get("project") or proj.name, "root": cfg.get("root"), "start": cfg.get("explorer_start"),
             "made": datetime.now().isoformat(timespec="minutes"),

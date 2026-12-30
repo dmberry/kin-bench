@@ -84,6 +84,13 @@ they are a rough guide. `family/jobs.json` puts a family's own wording in the cl
 A surname written as "Unknown", "Ukjent" or "?" is treated as no surname. `family/jobs.json` holds a family's own job wording where the general rules
 misplace it.
 
+## Pictures
+
+`family/media/groups/groups.json` lists the family's pictures: photographs, and pictures of places, documents and
+newspapers. Each may have `kind:` (`photo`, `place`, `newspaper` or `document`). Without it a picture with
+`place: true` is a place and any other a photograph. The Pictures tab can be narrowed by kind, by theme, and by
+words in the captions and the names of the people in them.
+
 ## Languages
 
 The explorer is written in English and can be shown in other languages. `languages:` in `kin.yaml` lists the

@@ -4,6 +4,10 @@ The version is in `VERSION`. It goes up by 0.0.1 each time the framework gains s
 mended, with `python3 tools/release.py "what changed"`, which also stamps the page's files and tags the
 commit. A family repository says which version it runs with `cat kin/VERSION`.
 
+## 0.1.14
+
+- The Pictures tab can be narrowed by kind of picture, by theme and by words in the captions; a picture may carry kind: in groups.json. "Connected with" after a date in a caption is in Norwegian.
+
 ## 0.1.13
 
 - The Photographs tab is now Pictures (Bilder), as it holds pictures of places, documents and newspapers as well as photographs.
