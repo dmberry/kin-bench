@@ -4,6 +4,10 @@ The version is in `VERSION`. It goes up by 0.0.1 each time the framework gains s
 mended, with `python3 tools/release.py "what changed"`, which also stamps the page's files and tags the
 commit. A family repository says which version it runs with `cat kin/VERSION`.
 
+## 0.1.15
+
+- No longer tied to kintrace: settings (project, root, start) are in kin.yaml, the framework has its own rules for research agents in template/family/CLAUDE.md, and tools/migrate_from_kintrace.py moves an existing family across. A family not yet moved keeps working.
+
 ## 0.1.14
 
 - The Pictures tab can be narrowed by kind of picture, by theme and by words in the captions; a picture may carry kind: in groups.json. "Connected with" after a date in a caption is in Norwegian.

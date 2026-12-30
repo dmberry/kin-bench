@@ -21,14 +21,15 @@
 const fs = require('fs'), path = require('path'), zlib = require('zlib'), crypto = require('crypto');
 
 const CODE = path.resolve(__dirname, '..');             // the explorer's own files
-// The family repository: the folder above here that holds family/kintrace.yaml. Its _local/ holds the
+// The family repository: the folder above here that holds kin.yaml and family/. Its _local/ holds the
 // exported data, and kin.yaml its settings.
 function familyRepo() {
   if (process.env.KIN_FAMILY) return path.dirname(path.resolve(process.env.KIN_FAMILY));
   for (let d = process.cwd(); ; d = path.dirname(d)) {
-    if (fs.existsSync(path.join(d, 'family', 'kintrace.yaml'))) return d;
-    if (fs.existsSync(path.join(d, 'kintrace.yaml'))) return path.dirname(d);
-    if (d === path.dirname(d)) { console.error('No family/kintrace.yaml here or above. Run this inside a family repository.'); process.exit(1); }
+    const repo = (x) => fs.existsSync(path.join(x, 'family')) && (fs.existsSync(path.join(x, 'kin.yaml')) || fs.existsSync(path.join(x, 'family', 'kintrace.yaml')));
+    if (repo(d)) return d;
+    if (path.basename(d) === 'family' && repo(path.dirname(d))) return path.dirname(d);
+    if (d === path.dirname(d)) { console.error('No family repository here or above: it is the folder that holds kin.yaml and family/.'); process.exit(1); }
   }
 }
 const REPO = familyRepo(), ROOT = path.join(REPO, '_local');

@@ -15,7 +15,7 @@
 # and asked for otherwise. Anything after ./share is passed to publish.js (for example --hide-living).
 set -euo pipefail
 KIN="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
-[ -f family/kintrace.yaml ] || { echo "Run this from the top of a family repository (the folder that holds family/)."; exit 1; }
+[ -d family ] && { [ -f kin.yaml ] || [ -f family/kintrace.yaml ]; } || { echo "Run this from the top of a family repository (the folder that holds kin.yaml and family/)."; exit 1; }
 setting() { [ -f kin.yaml ] && sed -n "s/^$1:[[:space:]]*//p" kin.yaml | sed -E "s/[[:space:]]+#.*\$//; s/[[:space:]]+\$//; s/^[\"']//; s/[\"']\$//" | head -1; }
 SITE="$(setting site)"; URL="$(setting url)"; KEY="$(setting keychain)"
 [ -n "$SITE" ] || { echo "kin.yaml needs a line such as: site: ../stone-site"; exit 1; }

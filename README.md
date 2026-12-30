@@ -10,9 +10,9 @@ and use this one as a folder inside it.
 
 ```
 stone-tree/             private
-  family/               the records: a kintrace project (people/, sources/, media/, kintrace.yaml)
+  family/               the records: people/, sources/, media/, and the agents' rules in CLAUDE.md
   kin/                  this framework, as a git submodule
-  kin.yaml              settings: the family's title, where its shared page is, the Keychain name
+  kin.yaml              settings: the family's title, the starting people, languages, where its shared page is
   card.png              optional: the picture a link to the shared page shows (1200 by 630)
   share                 runs kin/share
   PHOTOS_TO_BE_IMPORTED/
@@ -32,9 +32,14 @@ cp kin/template/kin.yaml kin/template/share . && cp kin/template/gitignore .giti
 cp -R kin/template/PHOTOS_TO_BE_IMPORTED kin/template/family .
 ```
 
-then make `family/` a kintrace project (it needs `family/kintrace.yaml`, with `project:`, `root:` and
-`explorer_start:`) and edit `kin.yaml`. Keep the repository private: `share` refuses to push one that
-GitHub reports as public.
+then edit `kin.yaml` (`project:`, `root:`, the person relationships are counted from, and `start:`, the person
+the explorer opens on). `family/CLAUDE.md` holds the rules the research agents work by, with the format of
+the records; it is the family's own copy, to change as the family decides. Keep the repository private:
+`share` refuses to push one that GitHub reports as public.
+
+A repository set up earlier with kintrace keeps working. `python3 kin/tools/migrate_from_kintrace.py` moves it
+onto this format: the settings from `family/kintrace.yaml` go into `kin.yaml`, and kintrace's own files are
+moved into `_tmp/kintrace-retired/`.
 
 ## Looking at the tree
 

@@ -140,7 +140,7 @@ def translations(s: dict[str, str], m: dict) -> dict:
 
 
 def leads(path: Path) -> list[dict]:
-    """leads.yaml as kintrace writes it: a list of flat maps."""
+    """leads.yaml, the research queue: a list of flat maps."""
     out, cur = [], None
     if not path.exists():
         return out
@@ -173,13 +173,10 @@ def main() -> int:
             shutil.copyfile(src, dst)
     page = HERE / "index.html"
     page.write_text(page.read_text(encoding="utf-8").replace("<!-- kin:langs -->", languages(settings().get("languages") if len(sys.argv) < 2 else None)), encoding="utf-8")
-    if not (proj / "kintrace.yaml").exists():
-        raise SystemExit(f"No kintrace.yaml in {proj}")
-    cfg, _ = read_md(proj / "kintrace.yaml") if False else ({}, "")
-    for ln in (proj / "kintrace.yaml").read_text(encoding="utf-8").splitlines():
-        m = re.match(r"^(project|root|language|explorer_start):\s*(.*)$", ln)
-        if m:
-            cfg[m.group(1)] = unquote(m.group(2))
+    if not (proj / "people").is_dir():
+        raise SystemExit(f"No people/ in {proj}")
+    s = settings() if len(sys.argv) < 2 else {}
+    cfg = {"project": s.get("project"), "root": s.get("root"), "explorer_start": s.get("start")}
 
     people = {}
     photos = HERE / "data" / "photos"

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Import a GEDCOM 5.5 / 5.5.1 file into a kintrace project.
+"""Import a GEDCOM 5.5 / 5.5.1 file into a family's records.
 
     python3 kin/tools/import_gedcom.py family.ged --dry-run
     python3 kin/tools/import_gedcom.py family.ged --root "Eve Stone"
@@ -117,7 +117,7 @@ def parse(text: str) -> tuple[list[Node], int]:
 
 # ---------------------------------------------------------------- dates
 def parse_date(raw: str) -> tuple[str | None, str]:
-    """GEDCOM date -> (kintrace date or None, readable form). kintrace dates: YYYY, YYYY-MM, YYYY-MM-DD, ~YYYY."""
+    """GEDCOM date -> (record date or None, readable form). Record dates: YYYY, YYYY-MM, YYYY-MM-DD, ~YYYY."""
     s = re.sub(r"@#[^@]*@", "", raw or "").strip()
     if not s:
         return None, ""
@@ -268,10 +268,10 @@ def split_name(node: Node | None) -> tuple[str, str, str]:
 
 def find_project(start: Path) -> Path:
     for cand in [start, *start.parents]:
-        for c in (cand, cand / "family"):
-            if (c / "kintrace.yaml").exists():
-                return c
-    raise SystemExit("No kintrace.yaml found. Pass --project <folder>.")
+        for repo in (cand, cand.parent):
+            if (repo / "family" / "people").is_dir() and ((repo / "kin.yaml").exists() or (repo / "family" / "kintrace.yaml").exists()):
+                return repo / "family"
+    raise SystemExit("No family repository found (the folder that holds kin.yaml and family/). Pass --project <family folder>.")
 
 
 def run(a) -> int:
@@ -757,8 +757,8 @@ def run(a) -> int:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content, encoding="utf-8")
         if root_id:
-            cfg = proj / "kintrace.yaml"
-            txt = cfg.read_text(encoding="utf-8")
+            cfg = proj.parent / "kin.yaml" if (proj.parent / "kin.yaml").exists() or not (proj / "kintrace.yaml").exists() else proj / "kintrace.yaml"
+            txt = cfg.read_text(encoding="utf-8") if cfg.exists() else ""
             new, n = re.subn(r"(?m)^root:[ \t]*\S+", f"root: {root_id}", txt, count=1)
             cfg.write_text(new if n else f"root: {root_id}\n" + txt, encoding="utf-8")
 
@@ -791,10 +791,10 @@ def run(a) -> int:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Import a GEDCOM file into a kintrace project.")
+    ap = argparse.ArgumentParser(description="Import a GEDCOM file into a family's records.")
     ap.add_argument("gedcom", help="path to the .ged file")
-    ap.add_argument("--project", help="kintrace project folder (default: the one this script sits in)")
-    ap.add_argument("--root", help="the person the tree starts from: a name, a GEDCOM id (I12) or a kintrace id")
+    ap.add_argument("--project", help="the family's records folder (default: family/ in the repository this is run in)")
+    ap.add_argument("--root", help="the person the tree starts from: a name, a GEDCOM id (I12) or a person id")
     ap.add_argument("--dry-run", action="store_true", help="report what would be written, write nothing")
     ap.add_argument("--force", action="store_true",
                     help="rewrite from scratch the people and sources this same file created before")

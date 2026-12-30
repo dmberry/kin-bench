@@ -1,4 +1,7 @@
 # Settings for one family's repository. It sits beside family/.
+project: The Stone family                # the family's title, shown at the top of the page
+root: stone-eve-1930                    # the person relationships are counted from (usually you)
+start: stone-eve-1930                   # the person the explorer opens on
 title: The Stone family                 # shown on the card a link to the shared page displays
 site: ../stone-site                     # the folder of the site's own repository (public, holds only locked files)
 url: https://example.github.io/stone/   # where the shared page is served

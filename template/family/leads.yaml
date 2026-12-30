@@ -1,0 +1,6 @@
+# The research queue: one lead per entry.
+# - id: L001
+#   person: <person id>
+#   kind: verify | extend | find
+#   goal: what is wanted
+#   status: open | needs_human | done | dropped
